@@ -1,0 +1,93 @@
+# Container-optimized Git configuration
+# User-specific settings will be added by install script
+
+[core]
+	editor = nvim
+	autocrlf = input
+	excludesfile = ~/.gitignore_global
+	pager = less -FRX
+	# Trust the repo's file permissions
+	fileMode = true
+
+[init]
+	defaultBranch = main
+
+[pull]
+	rebase = false
+
+[push]
+	default = current
+	followTags = true
+
+[fetch]
+	prune = true
+
+[diff]
+	colorMoved = zebra
+	algorithm = histogram
+
+[merge]
+	conflictStyle = zdiff3
+	ff = false
+
+[rebase]
+	autoStash = true
+	autoSquash = true
+
+[color]
+	ui = auto
+
+[color "branch"]
+	current = yellow reverse
+	local = yellow
+	remote = green
+
+[color "diff"]
+	meta = yellow bold
+	frag = magenta bold
+	old = red bold
+	new = green bold
+
+[color "status"]
+	added = yellow
+	changed = green
+	untracked = cyan
+
+[alias]
+	# Basic shortcuts
+	st = status
+	co = checkout
+	br = branch
+	ci = commit
+
+	# More complex aliases
+	unstage = reset HEAD --
+	last = log -1 HEAD
+	visual = log --graph --oneline --decorate --all
+	amend = commit --amend --no-edit
+
+	# Show branches ordered by last modified
+	branches = branch --sort=-committerdate
+
+	# Clean up merged branches
+	cleanup = "!git branch --merged | grep -v '\\*\\|master\\|main\\|develop' | xargs -n 1 git branch -d"
+
+	# Show what's in a stash
+	stash-show = stash show -p
+
+	# Rebase shortcuts
+	rc = rebase --continue
+	ra = rebase --abort
+
+	# Quick commit all changes
+	caa = commit -a --amend --no-edit
+
+[help]
+	autocorrect = 1
+
+[credential]
+	helper = cache --timeout=3600
+
+# GitHub CLI integration
+[github]
+	user = ${GH_USER}

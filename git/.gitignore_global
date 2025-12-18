@@ -1,0 +1,82 @@
+# Global gitignore for container environments
+# OS and editor files that shouldn't be in project .gitignore
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
+.directory
+
+# Editor backups
+*.swp
+*.swo
+*~
+\#*\#
+.#*
+
+# Vim
+[._]*.s[a-v][a-z]
+[._]*.sw[a-p]
+[._]s[a-rt-v][a-z]
+[._]ss[a-gi-z]
+[._]sw[a-p]
+Session.vim
+.netrwhist
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# JetBrains IDEs
+.idea/
+*.iml
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+.elc
+auto-save-list
+tramp
+.\#*
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Tags
+tags
+tags.lock
+tags.temp
+TAGS
+!TAGS/
+
+# CTags
+.tags
+.tags1
+
+# Ruby
+*.gem
+.ruby-version.local
+.ruby-gemset
+
+# Rails
+/.bundle.local
+/config/database.yml.local
+/config/secrets.yml.local
+
+# Node
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Logs
+*.log
+
+# Temporary files
+tmp/
+temp/

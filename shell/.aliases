@@ -1,0 +1,91 @@
+# Container-optimized aliases for Ruby/Rails development
+
+# Directory navigation
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
+alias ~='cd ~'
+alias -- -='cd -'
+
+# List files
+alias ll='ls -lah'
+alias la='ls -A'
+alias l='ls -CF'
+
+# Git shortcuts
+alias g='git'
+alias gs='git status'
+alias ga='git add'
+alias gc='git commit'
+alias gp='git push'
+alias gl='git pull'
+alias gd='git diff'
+alias gco='git checkout'
+alias gb='git branch'
+alias glog='git log --oneline --graph --decorate --all'
+
+# Rails shortcuts
+alias rc='bin/rails console'
+alias rs='bin/rails server'
+alias rr='bin/rails routes'
+alias rdb='bin/rails db'
+alias rdm='bin/rails db:migrate'
+alias rdr='bin/rails db:rollback'
+alias rds='bin/rails db:seed'
+alias rdc='bin/rails db:create'
+
+# Bundle shortcuts
+alias be='bundle exec'
+alias bi='bundle install'
+alias bu='bundle update'
+
+# RSpec shortcuts
+alias rspec='bundle exec rspec'
+alias rspecf='bundle exec rspec --fail-fast'
+alias rspectag='bundle exec rspec --tag'
+
+# Rubocop shortcuts
+alias cop='bundle exec rubocop'
+alias copa='bundle exec rubocop -a'
+alias copA='bundle exec rubocop -A'
+
+# Docker shortcuts (if using Docker-in-Docker)
+alias dc='docker compose'
+alias dcu='docker compose up'
+alias dcd='docker compose down'
+alias dcl='docker compose logs'
+alias dps='docker ps'
+
+# Yarn/NPM shortcuts
+alias yi='yarn install'
+alias ys='yarn start'
+alias yb='yarn build'
+alias yt='yarn test'
+
+# System utilities
+alias cls='clear'
+alias h='history'
+alias grep='grep --color=auto'
+alias fgrep='fgrep --color=auto'
+alias egrep='egrep --color=auto'
+
+# Process management
+alias psg='ps aux | grep -v grep | grep -i -e VSZ -e'
+alias killport='lsof -ti:$1 | xargs kill -9'
+
+# Neovim
+alias vim='nvim'
+alias vi='nvim'
+
+# Memory/disk usage
+alias meminfo='free -m -l -t'
+alias psmem='ps auxf | sort -nr -k 4'
+alias psmem10='ps auxf | sort -nr -k 4 | head -10'
+
+# Show open ports
+alias ports='netstat -tulanp'
+
+# Quick directory bookmarks (customize per project)
+alias cdw='cd /wealthbox'
+alias cds='cd /wealthbox/spec'
+alias cda='cd /wealthbox/app'
