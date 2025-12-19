@@ -1,0 +1,25 @@
+# DevContainer CLI Aliases
+# Add these to your ~/.zshrc on your host machine (Mac)
+
+# Add container-dotfiles bin to PATH
+export PATH="$HOME/workspace/container-dotfiles/bin:$PATH"
+
+# CRM Web aliases
+alias crm-up='dc-up ~/workspace/crm-web'
+alias crm-shell='dc-shell ~/workspace/crm-web'
+alias crm-exec='dc-exec ~/workspace/crm-web'
+alias crm-down='dc-down ~/workspace/crm-web'
+alias crm-rebuild='dc-rebuild ~/workspace/crm-web'
+alias crm-rspec='dc-exec ~/workspace/crm-web bin/rspec'
+alias crm-console='dc-exec ~/workspace/crm-web bin/rails console'
+alias crm-rubocop='dc-exec ~/workspace/crm-web bundle exec rubocop -a'
+
+# Wealthbox Financial Accounts aliases (example)
+# alias fa-up='dc-up ~/workspace/wealthbox-financial-accounts'
+# alias fa-shell='dc-shell ~/workspace/wealthbox-financial-accounts'
+# alias fa-exec='dc-exec ~/workspace/wealthbox-financial-accounts'
+# alias fa-down='dc-down ~/workspace/wealthbox-financial-accounts'
+# alias fa-rebuild='dc-rebuild ~/workspace/wealthbox-financial-accounts'
+# alias fa-rspec='dc-exec ~/workspace/wealthbox-financial-accounts bin/rspec'
+
+# Add more project aliases as needed...

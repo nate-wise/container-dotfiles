@@ -1,0 +1,30 @@
+# Container-optimized SSH config
+# Linux-compatible (no macOS-specific options like UseKeychain)
+
+# Default settings for all hosts
+Host *
+  # Use ed25519 key by default
+  IdentityFile ~/.ssh/id_ed25519
+
+  # Fallback keys
+  IdentityFile ~/.ssh/id_rsa
+  IdentityFile ~/.ssh/gitkraken_rsa
+
+  # Connection settings
+  ServerAliveInterval 60
+  ServerAliveCountMax 3
+
+  # Security
+  StrictHostKeyChecking ask
+  HashKnownHosts yes
+
+  # Performance
+  ControlMaster auto
+  ControlPath ~/.ssh/sockets/%r@%h:%p
+  ControlPersist 600
+
+# GitHub
+Host github.com
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/id_ed25519

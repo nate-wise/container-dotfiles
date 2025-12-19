@@ -1,0 +1,25 @@
+#!/bin/bash
+# Execute a command inside a devcontainer
+# Usage: dc-exec <workspace-folder> <command>
+
+set -e
+
+if [ $# -lt 2 ]; then
+  echo "Usage: dc-exec <workspace-folder> <command>"
+  echo ""
+  echo "Examples:"
+  echo "  dc-exec ~/workspace/crm-web bin/rspec"
+  echo "  dc-exec ~/workspace/crm-web bundle install"
+  echo "  dc-exec ~/workspace/crm-web ruby --version"
+  exit 1
+fi
+
+WORKSPACE_FOLDER="$1"
+shift  # Remove first argument, leaving the command
+
+if [ ! -d "$WORKSPACE_FOLDER" ]; then
+  echo "❌ Error: Directory does not exist: $WORKSPACE_FOLDER"
+  exit 1
+fi
+
+devcontainer exec --workspace-folder "$WORKSPACE_FOLDER" "$@"

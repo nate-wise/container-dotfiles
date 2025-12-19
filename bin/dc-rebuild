@@ -1,0 +1,40 @@
+#!/bin/bash
+# Rebuild a devcontainer from scratch
+# Usage: dc-rebuild <workspace-folder>
+
+set -e
+
+if [ $# -eq 0 ]; then
+  echo "Usage: dc-rebuild <workspace-folder>"
+  echo ""
+  echo "Example: dc-rebuild ~/workspace/crm-web"
+  exit 1
+fi
+
+WORKSPACE_FOLDER="$1"
+
+if [ ! -d "$WORKSPACE_FOLDER" ]; then
+  echo "❌ Error: Directory does not exist: $WORKSPACE_FOLDER"
+  exit 1
+fi
+
+if [ ! -f "$WORKSPACE_FOLDER/.devcontainer/devcontainer.json" ]; then
+  echo "❌ Error: No devcontainer.json found in $WORKSPACE_FOLDER/.devcontainer/"
+  exit 1
+fi
+
+echo "🔨 Rebuilding $(basename "$WORKSPACE_FOLDER") devcontainer..."
+echo ""
+
+# Stop and remove existing container
+dc-down "$WORKSPACE_FOLDER" 2>/dev/null || true
+
+# Rebuild and start
+devcontainer up --workspace-folder "$WORKSPACE_FOLDER" --remove-existing-container
+
+echo ""
+echo "✅ Container rebuilt successfully!"
+echo ""
+echo "Next steps:"
+echo "  - Get a shell: dc-shell $WORKSPACE_FOLDER"
+echo "  - Run tests: dc-exec $WORKSPACE_FOLDER bin/rspec"

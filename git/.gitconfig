@@ -27,7 +27,7 @@
 	algorithm = histogram
 
 [merge]
-	conflictStyle = zdiff3
+	conflictStyle = diff3
 	ff = false
 
 [rebase]

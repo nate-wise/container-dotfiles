@@ -1,0 +1,22 @@
+return {
+  {
+    "nvim-treesitter/nvim-treesitter",
+    build = ":TSUpdate",
+    event = { "BufReadPost", "BufNewFile" },
+    dependencies = {
+      "nvim-treesitter/nvim-treesitter-textobjects",
+    },
+    opts = function()
+      -- Configure to build from source for GLIBC compatibility
+      require("nvim-treesitter.install").prefer_git = true
+      require("nvim-treesitter.install").compilers = { "gcc", "cc" }
+
+      return {
+        highlight = { enable = true },
+        indent = { enable = true },
+        ensure_installed = {},  -- Don't auto-install on startup
+        auto_install = false,   -- Disable auto-install
+      }
+    end,
+  },
+}

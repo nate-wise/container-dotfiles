@@ -1,0 +1,35 @@
+#!/bin/bash
+# Start a devcontainer using CLI
+# Usage: dc-up <workspace-folder>
+
+set -e
+
+if [ $# -eq 0 ]; then
+  echo "Usage: dc-up <workspace-folder>"
+  echo ""
+  echo "Example: dc-up ~/workspace/crm-web"
+  exit 1
+fi
+
+WORKSPACE_FOLDER="$1"
+
+if [ ! -d "$WORKSPACE_FOLDER" ]; then
+  echo "❌ Error: Directory does not exist: $WORKSPACE_FOLDER"
+  exit 1
+fi
+
+if [ ! -f "$WORKSPACE_FOLDER/.devcontainer/devcontainer.json" ]; then
+  echo "❌ Error: No devcontainer.json found in $WORKSPACE_FOLDER/.devcontainer/"
+  exit 1
+fi
+
+echo "🚀 Starting devcontainer for $(basename "$WORKSPACE_FOLDER")..."
+devcontainer up --workspace-folder "$WORKSPACE_FOLDER"
+
+echo ""
+echo "✅ Container is running!"
+echo ""
+echo "Next steps:"
+echo "  - Get a shell: dc-shell $WORKSPACE_FOLDER"
+echo "  - Run command: dc-exec $WORKSPACE_FOLDER <command>"
+echo "  - Stop container: dc-down $WORKSPACE_FOLDER"

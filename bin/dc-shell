@@ -1,0 +1,22 @@
+#!/bin/bash
+# Get a shell inside a devcontainer
+# Usage: dc-shell <workspace-folder>
+
+set -e
+
+if [ $# -eq 0 ]; then
+  echo "Usage: dc-shell <workspace-folder>"
+  echo ""
+  echo "Example: dc-shell ~/workspace/crm-web"
+  exit 1
+fi
+
+WORKSPACE_FOLDER="$1"
+
+if [ ! -d "$WORKSPACE_FOLDER" ]; then
+  echo "❌ Error: Directory does not exist: $WORKSPACE_FOLDER"
+  exit 1
+fi
+
+echo "🐚 Opening shell in $(basename "$WORKSPACE_FOLDER") devcontainer..."
+devcontainer exec --workspace-folder "$WORKSPACE_FOLDER" zsh

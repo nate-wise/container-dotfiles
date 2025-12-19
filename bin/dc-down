@@ -1,0 +1,33 @@
+#!/bin/bash
+# Stop and remove a devcontainer
+# Usage: dc-down <workspace-folder>
+
+set -e
+
+if [ $# -eq 0 ]; then
+  echo "Usage: dc-down <workspace-folder>"
+  echo ""
+  echo "Example: dc-down ~/workspace/crm-web"
+  exit 1
+fi
+
+WORKSPACE_FOLDER="$1"
+
+if [ ! -d "$WORKSPACE_FOLDER" ]; then
+  echo "❌ Error: Directory does not exist: $WORKSPACE_FOLDER"
+  exit 1
+fi
+
+echo "🛑 Stopping $(basename "$WORKSPACE_FOLDER") devcontainer..."
+
+# Get the container ID
+CONTAINER_ID=$(docker ps -q --filter "label=devcontainer.local_folder=$WORKSPACE_FOLDER")
+
+if [ -n "$CONTAINER_ID" ]; then
+  echo "Stopping container $CONTAINER_ID..."
+  docker stop "$CONTAINER_ID"
+  docker rm "$CONTAINER_ID"
+  echo "✅ Container stopped and removed"
+else
+  echo "⚠️  No running devcontainer found for $WORKSPACE_FOLDER"
+fi

@@ -42,12 +42,11 @@ source $ZSH/oh-my-zsh.sh
 # Load custom aliases
 [[ -f ~/.aliases ]] && source ~/.aliases
 
-# asdf version manager
-if [ -f "$HOME/.asdf/asdf.sh" ]; then
-  . "$HOME/.asdf/asdf.sh"
-  # Enable asdf completions
-  fpath=(${ASDF_DIR}/completions $fpath)
-  autoload -Uz compinit && compinit
+# RVM (Ruby Version Manager) - base image uses RVM
+if [ -d "/usr/local/rvm" ]; then
+  export PATH="/usr/local/rvm/gems/ruby-3.2.4/bin:/usr/local/rvm/rubies/ruby-3.2.4/bin:$PATH"
+  export GEM_HOME="/usr/local/rvm/gems/ruby-3.2.4"
+  export GEM_PATH="/usr/local/rvm/gems/ruby-3.2.4:/usr/local/rvm/gems/ruby-3.2.4@global"
 fi
 
 # History configuration
