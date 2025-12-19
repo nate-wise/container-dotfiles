@@ -1,0 +1,137 @@
+{
+	"name": "🚀 ${localWorkspaceFolderBasename}",
+	"image": "ghcr.io/starburstlabs/local-dev:1747058112-3.2.4",
+	"workspaceFolder": "/wealthbox",
+
+	"features": {
+		"ghcr.io/devcontainers/features/git:1": {},
+		"ghcr.io/devcontainers/features/github-cli:1": {},
+		"ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
+	},
+
+	"mounts": [
+		"source=crm-bundle-cache,target=/usr/local/cache,type=volume",
+		"source=${localWorkspaceFolderBasename}_yarn_cache,target=/usr/local/share/.config/yarn,type=volume",
+		"source=${localWorkspaceFolder},target=/wealthbox,type=bind,consistency=cached",
+		"source=${localEnv:HOME}/.claude,target=/root/.claude,type=bind,consistency=cached,readonly",
+		"source=${localEnv:HOME}/.ssh/id_ed25519,target=/root/.ssh-host/id_ed25519,type=bind,consistency=cached,readonly",
+		"source=${localEnv:HOME}/.ssh/id_ed25519.pub,target=/root/.ssh-host/id_ed25519.pub,type=bind,consistency=cached,readonly",
+		"source=${localEnv:HOME}/.ssh/known_hosts,target=/root/.ssh-host/known_hosts,type=bind,consistency=cached,readonly",
+		"source=${localEnv:HOME}/workspace/container-dotfiles,target=/root/container-dotfiles,type=bind,consistency=cached,readonly",
+		"source=${localEnv:HOME}/workspace/container-dotfiles/nvim,target=/root/.config/nvim,type=bind,consistency=cached",
+		"source=zsh-cache,target=/root/.cache,type=volume",
+		"source=zsh-history,target=/root/.zsh_history_dir,type=volume",
+		"source=nvim-data,target=/root/.local/share/nvim,type=volume"
+	],
+
+	"postCreateCommand": ".devcontainer/post-create.sh",
+
+	"customizations": {
+		"vscode": {
+			"settings": {
+				"editor.defaultFormatter": "Shopify.ruby-lsp",
+				"editor.tabSize": 2,
+				"editor.rulers": [110],
+				"files.trimTrailingWhitespace": true,
+				"files.insertFinalNewline": true,
+				"files.exclude": {
+					"**/db/migrate/*": false
+				},
+				"terminal.integrated.scrollback": 5000,
+				"terminal.integrated.suggest.enabled": true,
+				"terminal.integrated.suggest.enableExtensionCompletions": true,
+				"terminal.integrated.shellIntegration.decorationsEnabled": "never",
+				"terminal.integrated.defaultProfile.linux": "zsh",
+				"terminal.integrated.profiles.linux": {
+					"zsh": {
+						"path": "/usr/bin/zsh",
+						"args": ["-l"]
+					}
+				},
+				"html.format.wrapLineLength": 110,
+				"diffEditor.ignoreTrimWhitespace": false,
+				"diffEditor.experimental.showMoves": true,
+				"diffEditor.hideUnchangedRegions.enabled": true,
+				"git.ignoreMissingGitWarning": true,
+				"githubPullRequests.pullBranch": "never",
+				"githubPullRequests.fileListLayout": "tree",
+				"githubPullRequests.focusedMode": "multiDiff",
+				"ruby.specCommand": "bin/rspec",
+				"ruby.specClearTerminal": false,
+				"rubyLsp.formatter": "rubocop",
+				"rubyLsp.featureFlags": {
+					"all": true
+				},
+				"rubyLsp.rubyVersionManager": {
+					"identifier": "auto"
+				},
+				"vscode-run-rspec-file.custom-command": "bin/rspec",
+				"vscode-run-rspec-file.controller-spec-directory": "requests",
+				"cSpell.enableFiletypes": ["ruby", "slim"],
+				"cSpell.language": "en,en-US",
+				"cSpell.userWords": [
+					"activemodel", "albridge", "aweber", "Blueleaf", "Blueleafs", "Capitect",
+					"cellspacing", "colspan", "datetime", "docupace", "ecomms", "elems",
+					"Encryptor", "etag", "favorited", "froala", "headshot", "Honeybadger",
+					"ical", "ILIKE", "immer", "invitable", "javascripts", "klass", "klasses",
+					"laserapp", "Mailchimp", "nondefault", "notifee", "notifees", "nylas",
+					"omniview", "overrided", "papertrail", "passwordless", "Permissioned",
+					"Receiptable", "riskalyze", "rubocop", "samlp", "Samlr", "scminput",
+					"scrollback", "taggings", "tamarac", "tbody", "testid", "thead",
+					"turboboost", "undelete", "unpermitted", "valign", "visilibity",
+					"wealthbox", "Whitelistable", "whodunnit", "yjit"
+				],
+				"workbench.colorTheme": "Spinel"
+			},
+			"extensions": [
+				"shopify.ruby-extensions-pack",
+				"anthropic.claude-code",
+				"openai.chatgpt",
+				"esbenp.prettier-vscode",
+				"ms-vscode.vscode-typescript-next",
+				"dbaeumer.vscode-eslint",
+				"stylelint.vscode-stylelint",
+				"ms-vscode.vscode-json",
+				"github.vscode-pull-request-github",
+				"streetsidesoftware.code-spell-checker",
+				"bung87.vscode-gemfile",
+				"Thadeu.vscode-run-rspec-file"
+			]
+		}
+	},
+
+	"remoteEnv": {
+		"ANTHROPIC_API_KEY": "${localEnv:ANTHROPIC_API_KEY}",
+		"SHELL": "/usr/bin/zsh",
+		"NODE_ENV": "development",
+		"BUNDLE_WITHOUT": "",
+		"RUBY_YJIT_ENABLE": "1",
+		"RUBYOPT": "-W:deprecated",
+		"HOST_USER": "${localEnv:USER}",
+		"POSTGRES_HOST": "db",
+		"POSTGRES_USERNAME": "postgres",
+		"POSTGRES_PASSWORD": "password",
+		"REDIS_URL": "redis://redis:6379/12",
+		"CHROMEDRIVER_PATH": "/usr/bin/chromedriver",
+		"SELENIUM_HOST": "selenium-grid",
+		"SELENIUM_PORT": "4444",
+		"SELENIUM_URI": "http://selenium-grid:4444",
+		"PLAYWRIGHT_HOST": "playwright-grid",
+		"PLAYWRIGHT_PORT": "9323",
+		"PLAYWRIGHT_WS_ENDPOINT": "ws://playwright-grid:9323/ws",
+		"PLAYWRIGHT_URI": "http://playwright-grid:9323"
+	},
+
+	"remoteUser": "root",
+	"containerEnv": {
+		"BUNDLE_PATH": "/usr/local/cache",
+		"SHELL": "/usr/bin/zsh"
+	},
+
+	"runArgs": [
+		"--name=crm-web-devcontainer",
+		"--shm-size=256m",
+		"--add-host=host.docker.internal:host-gateway",
+		"--network=local-docker-datastore_default"
+	]
+}
